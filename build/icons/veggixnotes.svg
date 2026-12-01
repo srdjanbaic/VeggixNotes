@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#292d38"/>
+      <stop offset="100%" stop-color="#151923"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dce8e3"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#72e6a0"/>
+      <stop offset="100%" stop-color="#19a968"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000000" flood-opacity=".3"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+
+  <!-- Notebook -->
+  <g filter="url(#shadow)">
+    <path d="M145 105 H326 L390 169 V390 Q390 414 366 414 H145 Q122 414 122 390 V129 Q122 105 145 105Z"
+          fill="url(#paper)"/>
+    <path d="M326 105 V151 Q326 169 344 169 H390Z" fill="#b9cec5"/>
+    <path d="M326 105 V151 Q326 169 344 169 H390" fill="none" stroke="#a7beb3" stroke-width="5"/>
+    <rect x="151" y="207" width="185" height="13" rx="6.5" fill="#a7b9b1"/>
+    <rect x="151" y="252" width="185" height="13" rx="6.5" fill="#a7b9b1"/>
+    <rect x="151" y="297" width="132" height="13" rx="6.5" fill="#a7b9b1"/>
+  </g>
+
+  <!-- Green spine -->
+  <rect x="122" y="105" width="25" height="309" rx="12" fill="url(#green)"/>
+
+  <!-- Leaf accent -->
+  <g transform="translate(0 4)">
+    <path d="M350 330 C350 263 395 218 454 211 C459 270 426 327 350 330Z"
+          fill="url(#green)"/>
+    <path d="M350 330 C379 292 408 260 447 224"
+          fill="none" stroke="#d5ffe4" stroke-width="8" stroke-linecap="round"/>
+    <path d="M397 278 L393 247 M418 256 L437 260"
+          fill="none" stroke="#d5ffe4" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

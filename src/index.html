@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veggix Notes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <header class="titlebar">
+        <div class="app-brand">
+            <div class="logo">V</div>
+            <span>Veggix <strong>Notes</strong></span>
+        </div>
+
+        <div class="window-controls">
+            <button id="minimize" title="Minimize">─</button>
+            <button id="maximize" title="Maximize">□</button>
+            <button id="close" title="Close">✕</button>
+        </div>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <button id="new-note" class="new-note">
+                    <span>＋</span> New note
+                </button>
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input id="search" type="text" placeholder="Search notes...">
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <div class="section-label">LIBRARY</div>
+
+                <button class="nav-item active" data-filter="all">
+                    <span>▤</span> All notes
+                    <span class="nav-count" id="note-count">0</span>
+                </button>
+
+                <button class="nav-item" data-filter="favorites">
+                    <span>☆</span> Favorites <span class="nav-count" id="favorite-count">0</span>
+                </button>
+
+                <button class="nav-item" data-filter="trash">
+                    <span>♲</span> Trash <span class="nav-count" id="trash-count">0</span>
+                </button>
+            </div>
+
+            <div class="notes-panel">
+                <div class="section-label notes-heading">YOUR NOTES</div>
+                <div id="notes-list"></div>
+            </div>
+
+            <div class="categories">
+                <div class="section-label category-heading">
+                    <span>CATEGORIES</span>
+                    <button id="add-category" title="Add category">＋</button>
+                </div>
+
+                <div id="category-list"></div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="footer-icon">V</div>
+                <div>
+                    <div class="footer-name">Veggix Notes</div>
+                    <div class="footer-version">Version 1.0</div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-area">
+
+            <div class="editor-toolbar">
+                <div class="breadcrumbs">
+                    <span id="breadcrumb">All notes</span>
+                </div>
+
+                <div class="toolbar-actions">
+                    <button id="favorite" title="Favorite">☆</button>
+                    <button id="delete-note" title="Delete note">♲</button>
+                </div>
+            </div>
+
+            <section class="editor">
+                <div class="editor-content">
+                    <input
+                        type="text"
+                        id="note-title"
+                        class="note-title"
+                        placeholder="Untitled note"
+                    >
+
+                    <div class="note-meta">
+                        <span id="note-date">No note selected</span>
+                        <span class="meta-divider">•</span>
+                        <span id="save-status">Ready</span>
+                    </div>
+
+                    <div class="note-category-row">
+                        <span class="category-label">CATEGORY</span>
+                        <select id="note-category">
+                            <option value="">No category</option>
+                        </select>
+                    </div>
+
+                    <textarea
+                        id="note-content"
+                        placeholder="Start writing something..."
+                    ></textarea>
+                </div>
+
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-icon">✎</div>
+                    <h2>Your space for ideas</h2>
+                    <p>Create a note and let your thoughts flow.</p>
+                    <button id="empty-new-note">＋ Create your first note</button>
+                </div>
+            </section>
+
+            <footer class="statusbar">
+                <span id="word-count">0 words</span>
+                <span>LOCAL STORAGE</span>
+            </footer>
+
+        </main>
+    </div>
+</div>
+
+<div id="note-context-menu" class="context-menu">
+    <button data-action="favorite">Toggle favorite</button>
+    <button data-action="trash">Move to Trash</button>
+    <button data-action="restore">Restore note</button>
+    <button data-action="delete">Delete permanently</button>
+</div>
+
+
+
+<div id="category-modal" class="modal-overlay">
+    <div class="modal-box">
+        <h3>New Category</h3>
+        <input id="category-name" type="text" placeholder="Category name">
+        <div class="modal-actions">
+            <button id="cancel-category">Cancel</button>
+            <button id="save-category">Create</button>
+        </div>
+    </div>
+</div>
+\n
+<div id="category-context-menu" class="context-menu">
+    <button data-category-action="rename">Rename</button>
+    <button data-category-action="delete">Delete</button>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

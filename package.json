@@ -1,0 +1,58 @@
+{
+  "name": "veggixnotes",
+  "version": "1.0.0",
+  "description": "A simple and elegant desktop notes application",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron .",
+    "dist:linux": "electron-builder --linux deb AppImage",
+    "dist:deb": "electron-builder --linux deb",
+    "dist:appimage": "electron-builder --linux AppImage"
+  },
+  "keywords": [],
+  "author": {
+    "name": "Veggix Notes",
+    "email": "srdjan.baic@outlook.com"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "productName": "Veggix Notes",
+  "build": {
+    "appId": "org.veggix.notes",
+    "productName": "Veggix Notes",
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "!**/*.backup"
+    ],
+    "linux": {
+      "target": [
+        "deb",
+        "AppImage"
+      ],
+      "category": "Office",
+      "executableName": "veggixnotes",
+      "icon": "build/icons/png/512x512.png",
+      "synopsis": "A simple desktop notes application",
+      "description": "Veggix Notes is a desktop application for creating and organizing notes.",
+      "maintainer": "Veggix Notes Maintainer <srdjan.baic@outlook.com>"
+    }
+  },
+  "homepage": "https://github.com/srdjanbaic/VeggixNotes",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/srdjanbaic/VeggixNotes.git"
+  }
+}
