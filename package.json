@@ -1,6 +1,6 @@
 {
   "name": "veggixnotes",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A simple and elegant desktop notes application",
   "main": "main.js",
   "scripts": {

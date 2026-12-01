@@ -50,6 +50,33 @@ function saveNotes() {
 function getActiveNote() {
     return notes.find(note => note.id === activeNoteId);
 }
+async function exportActiveNote(format) {
+    const note = getActiveNote();
+
+    if (!note) {
+        alert('Please select a note first.');
+        return;
+    }
+
+    try {
+        const result = await window.veggixNotes.exportNote({
+            format: format,
+            title: titleInput.value.trim() || 'Untitled note',
+            content: contentInput.value
+        });
+
+        if (result.canceled) {
+            return;
+        }
+
+        if (result.success) {
+            alert(`Note exported successfully:\n${result.filePath}`);
+        }
+    } catch (error) {
+        console.error('Export error:', error);
+        alert('An error occurred while exporting the note.');
+    }
+}
 
 function formatDate(date) {
     return new Date(date).toLocaleDateString('en-GB', {
@@ -621,6 +648,13 @@ categorySelect.addEventListener('change', assignCategory);
 
 favoriteButton.addEventListener('click', toggleFavorite);
 document.getElementById('delete-note').addEventListener('click', deleteNote);
+document.getElementById('export-txt').addEventListener('click', () => {
+    exportActiveNote('txt');
+});
+
+document.getElementById('export-pdf').addEventListener('click', () => {
+    exportActiveNote('pdf');
+});
 
 document.querySelectorAll('.nav-item').forEach(button => {
     button.addEventListener('click', () => setFilter(button.dataset.filter));
